@@ -1,26 +1,12 @@
-import React, { useState } from 'react';
-import AddNote from './components/AddNote';
-import NotesList from './components/NotesList';
+import React from 'react';
+import './App.css';
 
-const App = () => {
-  const [notes, setNotes] = useState([]);
-
-  const addNote = (note) => {
-    const newNote = { ...note, id: Date.now() };
-    setNotes([...notes, newNote]);
-  };
-
-  const deleteNote = (id) => {
-    setNotes(notes.filter((note) => note.id !== id));
-  };
-
+function App() {
   return (
-    <div style={{ padding: '20px' }}>
-      <h2>QuickNote App</h2>
-      <AddNote onAdd={addNote} />
-      <NotesList notes={notes} onDelete={deleteNote} />
+    <div className="App">
+      <h1>QuickNote App</h1>
     </div>
   );
-};
+}
 
 export default App;
